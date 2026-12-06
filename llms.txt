@@ -1,0 +1,14 @@
+# media-kit
+
+> . Part of the WyattAu estate: https://wyattsnotes.wyattau.com
+
+## Crates
+
+- [media-kit](https://docs.rs/media-kit): v?, 
+
+## Docs
+
+- [media-kit site](https://media-kit.wyattau.com/)
+- [Source](https://github.com/WyattAu/media-kit)
+- [Wyatt's Notes hub](https://wyattsnotes.wyattau.com/)
+- [Estate tools](https://tools.wyattau.com/)
