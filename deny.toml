@@ -19,6 +19,10 @@ ignore = [
   # proc-macro-error2 unmaintained (via iai-callgrind-macros; author confirms
   # no further maintenance, no released successor dependency yet).
   "RUSTSEC-2026-0173",
+  # paste unmaintained (archived 2024; all versions, patched = []). Enters
+  # exclusively via image -> ravif -> rav1e (build-time proc-macro, not
+  # runtime attack surface). Owner: WyattAu estate ops (expires 2027-03-04).
+  "RUSTSEC-2024-0436",
 ]
 
 [licenses]
