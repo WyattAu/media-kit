@@ -1,10 +1,10 @@
 # media-kit
 
-> . Part of the WyattAu estate: https://wyattsnotes.wyattau.com
+> Full image pipeline: sniff, meta, resize, encode, composite, variants with bomb-guard and async support. Part of the WyattAu estate: https://wyattsnotes.wyattau.com
 
 ## Crates
 
-- [media-kit](https://docs.rs/media-kit): v?, 
+- [media-kit](https://docs.rs/media-kit): v1.0.0, Full image pipeline: sniff, meta, resize, encode, composite, variants with bomb-guard and async support
 
 ## Docs
 
