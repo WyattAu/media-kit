@@ -1,79 +1,41 @@
-# NOTE: intentionally NOT calling the shared engineering-standards workflow
-# (tier b): its unconditional `cargo check --no-default-features` step fails
-# here BY DESIGN — the crate compile_error!s unless at least one decode
-# format is enabled. The check-no-default job below pins --features jpeg
-# instead. All other shared gates (fmt, clippy -D warnings, all-features
-# check/test) are covered by the jobs below.
-
-name: CI
-
+name: ci
 on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
-
-env:
-  CARGO_TERM_COLOR: always
-  RUST_BACKTRACE: 1
 
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  check:
-    name: Check (all-features)
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
-      # all-features enables avif via ravif (default-features = false, so no
-      # nasm needed) and webp-lossy (bundled libwebp, needs only a C compiler).
-      - run: cargo check --all-features
+  gate:
+    # CI-CORE C1: shared gate matrix; contact-miner is cloned as a sibling
+    # because the workspace path-depends on ../contact-miner.
+    uses: WyattAu/engineering-standards/.github/workflows/rust-kit.yml@kit-v1
+    with:
+      estate-siblings: contact-miner
+    secrets: inherit
 
-  check-no-default:
-    name: Check (no-default-features + jpeg)
+  check-jpeg:
+    # Preserved from the pre-migration ci.yml: the jpeg feature set is this
+    # crate's opt-in configuration and worth an explicit compile check.
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
-      # A bare --no-default-features build fails by design: the crate
-      # compile_error!s unless at least one decode format is enabled.
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
+      - name: check out contact-miner sibling
+        env:
+          ESTATE_TOKEN: ${{ secrets.ESTATE_TOKEN }}
+        run: |
+          if [ -n "${ESTATE_TOKEN:-}" ]; then
+            git config --global http.https://github.com/.extraheader \
+              "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$ESTATE_TOKEN" | base64 -w0)"
+          fi
+          git clone --depth 1 "https://github.com/WyattAu/contact-miner" "$GITHUB_WORKSPACE/../contact-miner"
       - run: cargo check --no-default-features --features jpeg
-
-  test:
-    name: Test (all-features)
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
-      - run: cargo test --all-features
-
-  fmt:
-    name: Format
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt
-      - run: cargo fmt --all -- --check
-
-  clippy:
-    name: Clippy
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: clippy
-      - uses: Swatinem/rust-cache@v2
-      - run: cargo clippy --all-features --all-targets -- -D warnings
