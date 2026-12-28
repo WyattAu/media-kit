@@ -27,3 +27,16 @@ in the estate-keys skill. Dogfood before writing: `gh search code --owner WyattA
 
 - (lessons that cost real debugging time)
 <!-- end hand-authored -->
+
+## Where the truth lives
+
+| Concern | File |
+|---|---|
+| Repo purpose and usage | `README.md` |
+| Requirements | `REQUIREMENTS.md` |
+| Claims discipline | `CLAIMS.md` |
+| Coverage notes | `COVERAGE-NOTES.md` |
+| Threat model | `THREAT-MODEL.md` |
+| Security policy | `SECURITY.md` |
+| Supply-chain audits | `deny.toml` |
+| CI gates | `.github/workflows/ci.yml` |
