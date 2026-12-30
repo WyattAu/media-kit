@@ -1,6 +1,7 @@
 //! Header-only metadata inspection and decompression-bomb guards.
 
 use crate::error::MediaError;
+use units::bytes;
 
 /// Resource limits applied before decoding (decompression-bomb guard).
 ///
@@ -8,7 +9,7 @@ use crate::error::MediaError;
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct Limits {
-    /// Maximum accepted input size in bytes. Default: `10 * 1024 * 1024`.
+    /// Maximum accepted input size in bytes. Default: `10 MiB`.
     pub max_bytes: u64,
     /// Maximum accepted image width. Default: `8192`.
     pub max_width: u32,
@@ -19,7 +20,7 @@ pub struct Limits {
 impl Default for Limits {
     fn default() -> Self {
         Self {
-            max_bytes: 10 * 1024 * 1024,
+            max_bytes: 10 * bytes::MIB,
             max_width: 8192,
             max_height: 8192,
         }
@@ -116,7 +117,7 @@ mod tests {
     #[test]
     fn defaults() {
         let l = Limits::default();
-        assert_eq!(l.max_bytes, 10 * 1024 * 1024);
+        assert_eq!(l.max_bytes, 10 * bytes::MIB);
         assert_eq!(l.max_width, 8192);
         assert_eq!(l.max_height, 8192);
     }

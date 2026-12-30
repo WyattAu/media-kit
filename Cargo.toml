@@ -1,6 +1,6 @@
 [package]
 name = "media-kit"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2021"
 rust-version = "1.85"
 license = "MIT OR Apache-2.0"
@@ -24,6 +24,7 @@ fast_image_resize = { version = "6.1", optional = true, default-features = false
     "std",
     "image",
 ] }
+units-kit = "0.2"
 
 [dev-dependencies]
 proptest = "1"

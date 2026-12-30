@@ -780,7 +780,7 @@ dependencies = [
 
 [[package]]
 name = "media-kit"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "criterion",
  "fast_image_resize",
@@ -793,6 +793,7 @@ dependencies = [
  "serde_json",
  "thiserror",
  "tokio",
+ "units-kit",
  "webp",
 ]
 
@@ -1558,6 +1559,12 @@ name = "unicode-ident"
 version = "1.0.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e6e4313cd5fcd3dad5cafa179702e2b244f760991f45397d14d4ebf38247da75"
+
+[[package]]
+name = "units-kit"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1fd09977bf8681f7d31791eb30f836dcbaf962f976dcedbe735f6d298dfe728d"
 
 [[package]]
 name = "v_frame"
